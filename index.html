@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صالون 15 للرجال - لوحة التحكم</title>
+    <style>
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #6e9cd2;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --info-color: #17a2b8;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7f9;
+            color: #333;
+            direction: rtl;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* الشريط الجانبي */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px 0;
+            box-shadow: var(--box-shadow);
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-header {
+            text-align: center;
+            padding: 0 20px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-header h2 {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 20px 0;
+        }
+
+        .sidebar-menu li {
+            padding: 10px 20px;
+            border-left: 4px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .sidebar-menu li:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left-color: white;
+        }
+
+        .sidebar-menu li a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            font-size: 16px;
+        }
+
+        .sidebar-menu li.active {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-left-color: white;
+        }
+
+        /* المحتوى الرئيسي */
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info span {
+            margin-left: 10px;
+            font-weight: bold;
+        }
+
+        .logout-btn {
+            background-color: var(--danger-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .logout-btn:hover {
+            background-color: #bd2130;
+        }
+
+        /* الكروت */
+        .card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .add-btn {
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .add-btn:hover {
+            background-color: #218838;
+        }
+
+        /* الجداول */
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table th, .table td {
+            padding: 12px 15px;
+            text-align: right;
+            border-bottom: 1px solid #eee;
+        }
+
+        .table th {
+            background-color: #f8f9fa;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .table tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .action-btn {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 5px;
+            font-size: 14px;
+        }
+
+        .edit-btn {
+            background-color: var(--info-color);
+            color: white;
+        }
+
+        .delete-btn {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        /* النماذج */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 2px rgba(110, 156, 210, 0.2);
+        }
+
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #3d5d8a;
+        }
+
+        /* صفحة تسجيل الدخول */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #f5f7f9 0%, #e4e8ed 100%);
+        }
+
+        .login-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 30px;
+            width: 400px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h2 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        /* إشعارات */
+        .alert {
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* عناصر إخفاء وإظهار */
+        .hidden {
+            display: none;
+        }
+
+        /* تنسيقات الفاتورة */
+        .invoice {
+            padding: 20px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 20px;
+        }
+
+        .invoice-header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .invoice-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .invoice-items {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .invoice-items th {
+            background-color: #f8f9fa;
+            padding: 10px;
+            text-align: right;
+        }
+
+        .invoice-items td {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .invoice-total {
+            text-align: left;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* تنسيقات الطباعة */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .invoice, .invoice * {
+                visibility: visible;
+            }
+            .invoice {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="login-page" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <h2>صالون 15 للرجال</h2>
+                <p>تسجيل الدخول إلى لوحة التحكم</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">اسم المستخدم</label>
+                    <input type="text" id="username" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">كلمة المرور</label>
+                    <input type="password" id="password" class="form-control" required>
+                </div>
+                <button type="submit" class="submit-btn" style="width: 100%;">تسجيل الدخول</button>
+            </form>
+            <div id="login-error" class="alert alert-danger hidden" style="margin-top: 15px;">
+                اسم المستخدم أو كلمة المرور غير صحيحة
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboard" class="container hidden">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>صالون 15</h2>
+                <p>للرجال</p>
+            </div>
+            <ul class="sidebar-menu">
+                <li id="employees-menu"><a href="#">إدارة الموظفين</a></li>
+                <li id="services-menu"><a href="#">إدارة الخدمات</a></li>
+                <li id="sales-menu"><a href="#">المبيعات</a></li>
+                <li id="reports-menu"><a href="#">التقارير</a></li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                <h1 id="page-title">لوحة التحكم</h1>
+                <div class="user-info">
+                    <span id="logged-in-user"></span>
+                    <button class="logout-btn" id="logout-btn">تسجيل الخروج</button>
+                </div>
+            </div>
+
+            <div id="employees-section" class="hidden">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">إدارة الموظفين</h3>
+                        <button class="add-btn" id="add-employee-btn">إضافة موظف</button>
+                    </div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>اسم الموظف</th>
+                                <th>كلمة المرور</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employees-table-body">
+                            <!-- سيتم ملء هذا الجدول بالبيانات -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="services-section" class="hidden">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">إدارة الخدمات</h3>
+                        <button class="add-btn" id="add-service-btn">إضافة خدمة</button>
+                    </div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>اسم الخدمة</th>
+                                <th>السعر (درهم)</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="services-table-body">
+                            <!-- سيتم ملء هذا الجدول بالبيانات -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="sales-section" class="hidden">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">إضافة فاتورة جديدة</h3>
+                    </div>
+                    <form id="invoice-form">
+                        <div class="form-group">
+                            <label for="service-select">اختر الخدمة</label>
+                            <select id="service-select" class="form-control" required>
+                                <!-- سيتم ملء هذا بالخدمات -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="price-input">السعر (يمكن التعديل)</label>
+                            <input type="number" id="price-input" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>طريقة الدفع</label>
+                            <div>
+                                <input type="radio" id="cash-payment" name="payment" value="كاش" checked>
+                                <label for="cash-payment">كاش</label>
+                                <input type="radio" id="visa-payment" name="payment" value="فيزا" style="margin-right: 15px;">
+                                <label for="visa-payment">فيزا</label>
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-btn">إضافة الفاتورة</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">الفواتير المسجلة</h3>
+                    </div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>التاريخ</th>
+                                <th>الخدمة</th>
+                                <th>السعر</th>
+                                <th>طريقة الدفع</th>
+                                <th>الموظف</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="invoices-table-body">
+                            <!-- سيتم ملء هذا الجدول بالبيانات -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="reports-section" class="hidden">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">التقارير</h3>
+                    </div>
+                    <div class="form-group">
+                        <label>نوع التقرير</label>
+                        <select id="report-type" class="form-control">
+                            <option value="payment">حسب طريقة الدفع</option>
+                            <option value="employee">حسب الموظف</option>
+                            <option value="date">حسب التاريخ</option>
+                        </select>
+                    </div>
+                    
+                    <div id="report-by-payment">
+                        <h4>تقرير حسب طريقة الدفع</h4>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>طريقة الدفع</th>
+                                    <th>عدد المعاملات</th>
+                                    <th>إجمالي المبلغ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="payment-report-body">
+                                <!-- سيتم ملء هذا الجدول بالبيانات -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div id="report-by-employee" class="hidden">
+                        <h4>تقرير حسب الموظف</h4>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>اسم الموظف</th>
+                                    <th>عدد المعاملات</th>
+                                    <th>إجمالي المبلغ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="employee-report-body">
+                                <!-- سيتم ملء هذا الجدول بالبيانات -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div id="report-by-date" class="hidden">
+                        <h4>تقرير حسب التاريخ</h4>
+                        <div class="form-group">
+                            <label>من تاريخ</label>
+                            <input type="date" id="start-date" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>إلى تاريخ</label>
+                            <input type="date" id="end-date" class="form-control">
+                        </div>
+                        <button class="submit-btn" id="generate-date-report">إنشاء التقرير</button>
+                        
+                        <table class="table" style="margin-top: 20px;">
+                            <thead>
+                                <tr>
+                                    <th>التاريخ</th>
+                                    <th>عدد المعاملات</th>
+                                    <th>إجمالي المبلغ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="date-report-body">
+                                <!-- سيتم ملء هذا الجدول بالبيانات -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- نموذج إضافة موظف -->
+            <div id="add-employee-modal" class="modal hidden">
+                <div class="card" style="max-width: 500px; margin: 0 auto;">
+                    <div class="card-header">
+                        <h3 class="card-title">إضافة موظف جديد</h3>
+                    </div>
+                    <form id="add-employee-form">
+                        <div class="form-group">
+                            <label for="employee-name">اسم الموظف</label>
+                            <input type="text" id="employee-name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="employee-password">كلمة المرور</label>
+                            <input type="password" id="employee-password" class="form-control" required>
+                        </div>
+                        <button type="submit" class="submit-btn">حفظ</button>
+                        <button type="button" class="logout-btn" id="cancel-employee-btn" style="margin-right: 10px;">إلغاء</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- نموذج إضافة خدمة -->
+            <div id="add-service-modal" class="modal hidden">
+                <div class="card" style="max-width: 500px; margin: 0 auto;">
+                    <div class="card-header">
+                        <h3 class="card-title">إضافة خدمة جديدة</h3>
+                    </div>
+                    <form id="add-service-form">
+                        <div class="form-group">
+                            <label for="service-name">اسم الخدمة</label>
+                            <input type="text" id="service-name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="service-price">سعر الخدمة (درهم)</label>
+                            <input type="number" id="service-price" class="form-control" required>
+                        </div>
+                        <button type="submit" class="submit-btn">حفظ</button>
+                        <button type="button" class="logout-btn" id="cancel-service-btn" style="margin-right: 10px;">إلغاء</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- نموذج الفاتورة -->
+            <div id="invoice-preview" class="invoice hidden">
+                <div class="invoice-header">
+                    <h2>صالون 15 للرجال</h2>
+                    <p>فاتورة مبيعات</p>
+                </div>
+                <div class="invoice-details">
+                    <div>
+                        <p><strong>التاريخ:</strong> <span id="invoice-date"></span></p>
+                        <p><strong>الموظف:</strong> <span id="invoice-employee"></span></p>
+                    </div>
+                    <div>
+                        <p><strong>رقم الفاتورة:</strong> <span id="invoice-number"></span></p>
+                        <p><strong>طريقة الدفع:</strong> <span id="invoice-payment"></span></p>
+                    </div>
+                </div>
+                <table class="invoice-items">
+                    <thead>
+                        <tr>
+                            <th>الخدمة</th>
+                            <th>السعر</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td id="invoice-service"></td>
+                            <td id="invoice-price"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="invoice-total">الإجمالي: <span id="invoice-total"></span> درهم</p>
+                <button class="submit-btn" id="print-invoice">طباعة الفاتورة</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // البيانات الأولية
+        const initialData = {
+            admin: {
+                username: "admin",
+                password: "admin15"
+            },
+            employees: [
+                { name: "محمد", password: "88880" },
+                { name: "هشام", password: "778899" },
+                { name: "عوض", password: "77771" },
+                { name: "عطا", password: "99998" },
+                { name: "نادر", password: "44441" }
+            ],
+            services: [
+                { name: "حلاقة الشعر", price: 30 },
+                { name: "حلاقة الشعر والذقن", price: 50 },
+                { name: "صبغة الشعر", price: 30 },
+                { name: "صبغة الذقن", price: 20 },
+                { name: "ساونا الوجه", price: 100 },
+                { name: "قناع الوجه", price: 30 },
+                { name: "صنفرة الوجه", price: 30 },
+                { name: "حلاقة لحية مع تحديد", price: 25 },
+                { name: "بروتين الشعر", price: 150 },
+                { name: "كرياتين الشعر", price: 300 },
+                { name: "حلاقة شعر ولحيه", price: 50 }
+            ],
+            invoices: []
+        };
+
+        // تهيئة التطبيق
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحميل البيانات من localStorage أو استخدام البيانات الأولية
+            if (!localStorage.getItem('salon15_data')) {
+                localStorage.setItem('salon15_data', JSON.stringify(initialData));
+            }
+
+            const data = JSON.parse(localStorage.getItem('salon15_data'));
+            
+            // عناصر واجهة المستخدم
+            const loginPage = document.getElementById('login-page');
+            const dashboard = document.getElementById('dashboard');
+            const loginForm = document.getElementById('login-form');
+            const loginError = document.getElementById('login-error');
+            const logoutBtn = document.getElementById('logout-btn');
+            const loggedInUser = document.getElementById('logged-in-user');
+            
+            // أقسام لوحة التحكم
+            const employeesSection = document.getElementById('employees-section');
+            const servicesSection = document.getElementById('services-section');
+            const salesSection = document.getElementById('sales-section');
+            const reportsSection = document.getElementById('reports-section');
+            
+            // أزرار القائمة
+            const employeesMenu = document.getElementById('employees-menu');
+            const servicesMenu = document.getElementById('services-menu');
+            const salesMenu = document.getElementById('sales-menu');
+            const reportsMenu = document.getElementById('reports-menu');
+            
+            // صفحة العنوان
+            const pageTitle = document.getElementById('page-title');
+            
+            // تسجيل الدخول
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                
+                if (username === data.admin.username && password === data.admin.password) {
+                    // تسجيل دخول المدير
+                    loginError.classList.add('hidden');
+                    loginPage.classList.add('hidden');
+                    dashboard.classList.remove('hidden');
+                    loggedInUser.textContent = `المدير: ${username}`;
+                    showSection('employees');
+                } else {
+                    // التحقق من بيانات الموظفين
+                    const employee = data.employees.find(emp => emp.name === username && emp.password === password);
+                    if (employee) {
+                        loginError.classList.add('hidden');
+                        loginPage.classList.add('hidden');
+                        dashboard.classList.remove('hidden');
+                        loggedInUser.textContent = `موظف: ${username}`;
+                        
+                        // إخفاء الأقسام غير المسموحة للموظفين
+                        employeesMenu.parentNode.removeChild(employeesMenu);
+                        servicesMenu.parentNode.removeChild(servicesMenu);
+                        
+                        showSection('sales');
+                    } else {
+                        loginError.classList.remove('hidden');
+                    }
+                }
+            });
+            
+            // تسجيل الخروج
+            logoutBtn.addEventListener('click', function() {
+                dashboard.classList.add('hidden');
+                loginPage.classList.remove('hidden');
+                document.getElementById('username').value = '';
+                document.getElementById('password').value = '';
+            });
+            
+            // التنقل بين الأقسام
+            employeesMenu.addEventListener('click', function() { showSection('employees'); });
+            servicesMenu.addEventListener('click', function() { showSection('services'); });
+            salesMenu.addEventListener('click', function() { showSection('sales'); });
+            reportsMenu.addEventListener('click', function() { showSection('reports'); });
+            
+            // وظيفة عرض القسم المحدد
+            function showSection(section) {
+                // إخفاء جميع الأقسام
+                employeesSection.classList.add('hidden');
+                servicesSection.classList.add('hidden');
+                salesSection.classList.add('hidden');
+                reportsSection.classList.add('hidden');
+                
+                // إزالة النشط من جميع عناصر القائمة
+                document.querySelectorAll('.sidebar-menu li').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // عرض القسم المحدد وتحديد العنصر النشط في القائمة
+                switch(section) {
+                    case 'employees':
+                        employeesSection.classList.remove('hidden');
+                        employeesMenu.classList.add('active');
+                        pageTitle.textContent = 'إدارة الموظفين';
+                        loadEmployees();
+                        break;
+                    case 'services':
+                        servicesSection.classList.remove('hidden');
+                        servicesMenu.classList.add('active');
+                        pageTitle.textContent = 'إدارة الخدمات';
+                        loadServices();
+                        break;
+                    case 'sales':
+                        salesSection.classList.remove('hidden');
+                        salesMenu.classList.add('active');
+                        pageTitle.textContent = 'المبيعات';
+                        loadServicesDropdown();
+                        loadInvoices();
+                        break;
+                    case 'reports':
+                        reportsSection.classList.remove('hidden');
+                        reportsMenu.classList.add('active');
+                        pageTitle.textContent = 'التقارير';
+                        loadReports();
+                        break;
+                }
+            }
+            
+            // تحميل الموظفين
+            function loadEmployees() {
+                const tableBody = document.getElementById('employees-table-body');
+                tableBody.innerHTML = '';
+                
+                data.employees.forEach((employee, index) => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${employee.name}</td>
+                        <td>${employee.password}</td>
+                        <td>
+                            <button class="action-btn edit-btn" data-index="${index}">تعديل</button>
+                            <button class="action-btn delete-btn" data-index="${index}">حذف</button>
+                        </td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+                
+                // إضافة معالجي الأحداث للأزرار
+                document.querySelectorAll('.edit-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = this.getAttribute('data-index');
+                        editEmployee(index);
+                    });
+                });
+                
+                document.querySelectorAll('.delete-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = this.getAttribute('data-index');
+                        deleteEmployee(index);
+                    });
+                });
+            }
+            
+            // تحميل الخدمات
+            function loadServices() {
+                const tableBody = document.getElementById('services-table-body');
+                tableBody.innerHTML = '';
+                
+                data.services.forEach((service, index) => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${service.name}</td>
+                        <td>${service.price}</td>
+                        <td>
+                            <button class="action-btn edit-btn" data-index="${index}">تعديل</button>
+                            <button class="action-btn delete-btn" data-index="${index}">حذف</button>
+                        </td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+                
+                // إضافة معالجي الأحداث للأزرار
+                document.querySelectorAll('.edit-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = this.getAttribute('data-index');
+                        editService(index);
+                    });
+                });
+                
+                document.querySelectorAll('.delete-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = this.getAttribute('data-index');
+                        deleteService(index);
+                    });
+                });
+            }
+            
+            // تحميل الخدمات في القائمة المنسدلة
+            function loadServicesDropdown() {
+                const select = document.getElementById('service-select');
+                select.innerHTML = '';
+                
+                data.services.forEach(service => {
+                    const option = document.createElement('option');
+                    option.value = service.name;
+                    option.textContent = `${service.name} - ${service.price} درهم`;
+                    option.setAttribute('data-price', service.price);
+                    select.appendChild(option);
+                });
+                
+                // تحديث سعر الخدمة عند التحديد
+                select.addEventListener('change', function() {
+                    const selectedOption = this.options[this.selectedIndex];
+                    document.getElementById('price-input').value = selectedOption.getAttribute('data-price');
+                });
+                
+                // تعيين السعر الافتراضي لأول خدمة
+                if (data.services.length > 0) {
+                    document.getElementById('price-input').value = data.services[0].price;
+                }
+            }
+            
+            // تحميل الفواتير
+            function loadInvoices() {
+                const tableBody = document.getElementById('invoices-table-body');
+                tableBody.innerHTML = '';
+                
+                // الحصول على اسم المستخدم الحالي
+                const currentUser = loggedInUser.textContent;
+                const isEmployee = currentUser.includes('موظف:');
+                const employeeName = isEmployee ? currentUser.replace('موظف: ', '') : '';
+                
+                data.invoices.forEach((invoice, index) => {
+                    // إذا كان المستخدم موظفاً، عرض الفواتير الخاصة به فقط
+                    if (isEmployee && invoice.employee !== employeeName) {
+                        return;
+                    }
+                    
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${invoice.date}</td>
+                        <td>${invoice.service}</td>
+                        <td>${invoice.price} درهم</td>
+                        <td>${invoice.payment}</td>
+                        <td>${invoice.employee}</td>
+                        <td>
+                            <button class="action-btn edit-btn" data-index="${index}">عرض</button>
+                        </td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+                
+                // إضافة معالج الأحداث لأزرار العرض
+                document.querySelectorAll('.edit-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = this.getAttribute('data-index');
+                        showInvoice(index);
+                    });
+                });
+            }
+            
+            // تحميل التقارير
+            function loadReports() {
+                // الحصول على اسم المستخدم الحالي
+                const currentUser = loggedInUser.textContent;
+                const isEmployee = currentUser.includes('موظف:');
+                const employeeName = isEmployee ? currentUser.replace('موظف: ', '') : '';
+                
+                // تقرير حسب طريقة الدفع
+                const paymentReport = {};
+                data.invoices.forEach(invoice => {
+                    // إذا كان المستخدم موظفاً، استخدام الفواتير الخاصة به فقط
+                    if (isEmployee && invoice.employee !== employeeName) {
+                        return;
+                    }
+                    
+                    if (!paymentReport[invoice.payment]) {
+                        paymentReport[invoice.payment] = {
+                            count: 0,
+                            total: 0
+                        };
+                    }
+                    paymentReport[invoice.payment].count++;
+                    paymentReport[invoice.payment].total += parseInt(invoice.price);
+                });
+                
+                const paymentReportBody = document.getElementById('payment-report-body');
+                paymentReportBody.innerHTML = '';
+                
+                for (const method in paymentReport) {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${method}</td>
+                        <td>${paymentReport[method].count}</td>
+                        <td>${paymentReport[method].total} درهم</td>
+                    `;
+                    paymentReportBody.appendChild(row);
+                }
+                
+                // تقرير حسب الموظف (للمدير فقط)
+                if (!isEmployee) {
+                    const employeeReport = {};
+                    data.invoices.forEach(invoice => {
+                        if (!employeeReport[invoice.employee]) {
+                            employeeReport[invoice.employee] = {
+                                count: 0,
+                                total: 0
+                            };
+                        }
+                        employeeReport[invoice.employee].count++;
+                        employeeReport[invoice.employee].total += parseInt(invoice.price);
+                    });
+                    
+                    const employeeReportBody = document.getElementById('employee-report-body');
+                    employeeReportBody.innerHTML = '';
+                    
+                    for (const employee in employeeReport) {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${employee}</td>
+                            <td>${employeeReport[employee].count}</td>
+                            <td>${employeeReport[employee].total} درهم</td>
+                        `;
+                        employeeReportBody.appendChild(row);
+                    }
+                }
+                
+                // معالج الحدث لتغيير نوع التقرير
+                document.getElementById('report-type').addEventListener('change', function() {
+                    document.getElementById('report-by-payment').classList.add('hidden');
+                    document.getElementById('report-by-employee').classList.add('hidden');
+                    document.getElementById('report-by-date').classList.add('hidden');
+                    
+                    if (this.value === 'payment') {
+                        document.getElementById('report-by-payment').classList.remove('hidden');
+                    } else if (this.value === 'employee') {
+                        if (!isEmployee) {
+                            document.getElementById('report-by-employee').classList.remove('hidden');
+                        }
+                    } else if (this.value === 'date') {
+                        document.getElementById('report-by-date').classList.remove('hidden');
+                    }
+                });
+                
+                // معالج الحدث لتوليد تقرير التاريخ
+                document.getElementById('generate-date-report').addEventListener('click', function() {
+                    const startDate = new Date(document.getElementById('start-date').value);
+                    const endDate = new Date(document.getElementById('end-date').value);
+                    
+                    const dateReport = {};
+                    data.invoices.forEach(invoice => {
+                        // إذا كان المستخدم موظفاً، استخدام الفواتير الخاصة به فقط
+                        if (isEmployee && invoice.employee !== employeeName) {
+                            return;
+                        }
+                        
+                        const invoiceDate = new Date(invoice.date);
+                        if (invoiceDate >= startDate && invoiceDate <= endDate) {
+                            const dateStr = invoice.date;
+                            if (!dateReport[dateStr]) {
+                                dateReport[dateStr] = {
+                                    count: 0,
+                                    total: 0
+                                };
+                            }
+                            dateReport[dateStr].count++;
+                            dateReport[dateStr].total += parseInt(invoice.price);
+                        }
+                    });
+                    
+                    const dateReportBody = document.getElementById('date-report-body');
+                    dateReportBody.innerHTML = '';
+                    
+                    for (const date in dateReport) {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${date}</td>
+                            <td>${dateReport[date].count}</td>
+                            <td>${dateReport[date].total} درهم</td>
+                        `;
+                        dateReportBody.appendChild(row);
+                    }
+                });
+            }
+            
+            // إضافة موظف جديد
+            document.getElementById('add-employee-btn').addEventListener('click', function() {
+                document.getElementById('add-employee-modal').classList.remove('hidden');
+            });
+            
+            document.getElementById('cancel-employee-btn').addEventListener('click', function() {
+                document.getElementById('add-employee-modal').classList.add('hidden');
+                document.getElementById('add-employee-form').reset();
+            });
+            
+            document.getElementById('add-employee-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('employee-name').value;
+                const password = document.getElementById('employee-password').value;
+                
+                data.employees.push({ name, password });
+                localStorage.setItem('salon15_data', JSON.stringify(data));
+                
+                document.getElementById('add-employee-modal').classList.add('hidden');
+                document.getElementById('add-employee-form').reset();
+                loadEmployees();
+            });
+            
+            // إضافة خدمة جديدة
+            document.getElementById('add-service-btn').addEventListener('click', function() {
+                document.getElementById('add-service-modal').classList.remove('hidden');
+            });
+            
+            document.getElementById('cancel-service-btn').addEventListener('click', function() {
+                document.getElementById('add-service-modal').classList.add('hidden');
+                document.getElementById('add-service-form').reset();
+            });
+            
+            document.getElementById('add-service-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('service-name').value;
+                const price = document.getElementById('service-price').value;
+                
+                data.services.push({ name, price: parseInt(price) });
+                localStorage.setItem('salon15_data', JSON.stringify(data));
+                
+                document.getElementById('add-service-modal').classList.add('hidden');
+                document.getElementById('add-service-form').reset();
+                loadServices();
+                loadServicesDropdown();
+            });
+            
+            // إضافة فاتورة جديدة
+            document.getElementById('invoice-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const service = document.getElementById('service-select').value;
+                const price = document.getElementById('price-input').value;
+                const payment = document.querySelector('input[name="payment"]:checked').value;
+                
+                // الحصول على اسم الموظف الحالي
+                const currentUser = loggedInUser.textContent;
+                const employee = currentUser.includes('موظف:') ? 
+                    currentUser.replace('موظف: ', '') : 
+                    currentUser.replace('المدير: ', '');
+                
+                // إنشاء الفاتورة
+                const invoice = {
+                    date: new Date().toLocaleDateString('ar-EG'),
+                    service,
+                    price: parseInt(price),
+                    payment,
+                    employee
+                };
+                
+                data.invoices.push(invoice);
+                localStorage.setItem('salon15_data', JSON.stringify(data));
+                
+                document.getElementById('invoice-form').reset();
+                loadInvoices();
+                
+                // عرض الفاتورة
+                showInvoice(data.invoices.length - 1);
+            });
+            
+            // عرض الفاتورة
+            function showInvoice(index) {
+                const invoice = data.invoices[index];
+                
+                document.getElementById('invoice-date').textContent = invoice.date;
+                document.getElementById('invoice-employee').textContent = invoice.employee;
+                document.getElementById('invoice-number').textContent = `INV-${index + 1}`;
+                document.getElementById('invoice-payment').textContent = invoice.payment;
+                document.getElementById('invoice-service').textContent = invoice.service;
+                document.getElementById('invoice-price').textContent = `${invoice.price} درهم`;
+                document.getElementById('invoice-total').textContent = invoice.price;
+                
+                document.getElementById('invoice-preview').classList.remove('hidden');
+            }
+            
+            // طباعة الفاتورة
+            document.getElementById('print-invoice').addEventListener('click', function() {
+                window.print();
+            });
+            
+            // تعديل موظف
+            function editEmployee(index) {
+                const employee = data.employees[index];
+                const newPassword = prompt(`تعديل كلمة المرور للموظف ${employee.name}:`, employee.password);
+                
+                if (newPassword !== null) {
+                    data.employees[index].password = newPassword;
+                    localStorage.setItem('salon15_data', JSON.stringify(data));
+                    loadEmployees();
+                }
+            }
+            
+            // حذف موظف
+            function deleteEmployee(index) {
+                if (confirm('هل أنت متأكد من حذف هذا الموظف؟')) {
+                    data.employees.splice(index, 1);
+                    localStorage.setItem('salon15_data', JSON.stringify(data));
+                    loadEmployees();
+                }
+            }
+            
+            // تعديل خدمة
+            function editService(index) {
+                const service = data.services[index];
+                const newPrice = prompt(`تعديل سعر الخدمة ${service.name}:`, service.price);
+                
+                if (newPrice !== null) {
+                    data.services[index].price = parseInt(newPrice);
+                    localStorage.setItem('salon15_data', JSON.stringify(data));
+                    loadServices();
+                    loadServicesDropdown();
+                }
+            }
+            
+            // حذف خدمة
+            function deleteService(index) {
+                if (confirm('هل أنت متأكد من حذف هذه الخدمة؟')) {
+                    data.services.splice(index, 1);
+                    localStorage.setItem('salon15_data', JSON.stringify(data));
+                    loadServices();
+                    loadServicesDropdown();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
